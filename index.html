@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Controle de Treino</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .treino {
+            background: #e9ecef;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Controle de Treino</h1>
+
+<div class="card">
+    <label>Data:</label>
+    <input type="date" id="data">
+
+    <label>O que foi feito:</label>
+    <textarea id="descricao" rows="4"></textarea>
+
+    <button onclick="salvarTreino()">Salvar Treino</button>
+
+    <div id="lista"></div>
+</div>
+
+<script>
+    function salvarTreino() {
+        let data = document.getElementById("data").value;
+        let descricao = document.getElementById("descricao").value;
+
+        if (data === "" || descricao === "") {
+            alert("Preencha todos os campos!");
+            return;
+        }
+
+        let treinos = JSON.parse(localStorage.getItem("treinos")) || [];
+
+        treinos.push({data, descricao});
+
+        localStorage.setItem("treinos", JSON.stringify(treinos));
+
+        document.getElementById("descricao").value = "";
+
+        mostrarTreinos();
+    }
+
+    function mostrarTreinos() {
+        let treinos = JSON.parse(localStorage.getItem("treinos")) || [];
+        let lista = document.getElementById("lista");
+        lista.innerHTML = "";
+
+        treinos.forEach(function(treino) {
+            lista.innerHTML += `
+                <div class="treino">
+                    <strong>${treino.data}</strong><br>
+                    ${treino.descricao}
+                </div>
+            `;
+        });
+    }
+
+    mostrarTreinos();
+</script>
+
+</body>
+</html>
